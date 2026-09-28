@@ -1,29 +1,24 @@
-Class {
-  #name : :high_card,
-  #superclass : [:hand],
-  #metaclass : :class,
-  #ivars : [:high, :high2]
-}
+@high_card
+#{super => hand, ivars => [#{name => high}, #{name => high2}]}.
 
-:high_card >> :tier, [self, 10] [
+high_card >> tier
+| _Self 10 |.
 
-]
+high_card >> init
+| Self Args Self |
+call_next_method Self Args Self,
+get Self cards Cards,
+find_high Self Cards High,
+remove Cards High CardsRemoved,
+find_high Self CardsRemoved High2,
+set_slot Self high High,
+set_slot Self high2 High2.
 
-:high_card >> :init, [self, args, self] [
-  call_next_method(self, args, self)
-  get(self, :cards, cards)
-  find_high(self, cards, high)
-  remove(cards, high, cards_removed)
-  find_high(self, cards_removed, high2)
-  set_slot(self, :high, high)
-  set_slot(self, :high2, high2)
-]
+high_card >> value
+| Self Value |
+get Self high Card,
+value Card Value.
 
-:high_card >> :value, [self, value] [
-  get(self, :high, card)
-  value(card, value)
-]
-
-:high_card >> :find_high, [_, cards, pair] [
-  max_by(cards, :value, pair)
-]
+high_card >> find_high
+| _Self Cards High |
+max_by Cards value High.

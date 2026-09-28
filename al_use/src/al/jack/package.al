@@ -1,5 +1,1 @@
-Package {
-  #name : :jack,
-  #version : 1,
-  #deps : []
-}
+defpackage jack #{deps => [], version => 1}.

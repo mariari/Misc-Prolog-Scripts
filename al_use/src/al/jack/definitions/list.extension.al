@@ -1,42 +1,29 @@
-Extension {
-  #name : :list
-}
+list >> remove
+| [X . T] X T |.
+| [H . T] X [H . R] |
+dif H X,
+remove T X R.
 
-:list >> :remove, [[x | t], x, t] [
+list >> duplicates
+| Xs Dups |
+findall C Dups {
+  list_member Xs C,
+  value C V,
+  remove Xs C Rest,
+  list_member Rest D,
+  value D V
+}.
+| Xs Dups |
+group_by_value Xs #{} Groups,
+findall C Dups {
+  get Groups _V [A, B . Rest],
+  list_member [A, B . Rest] C
+}.
 
-]
-
-:list >> :remove, [[h | t], x, [h | r]] [
-  dif(h, x)
-  remove(t, x, r)
-]
-
-:list >> :duplicates, [xs, dups] [
-  findall(c, dups) do
-    member(xs, c)
-    value(c, v)
-    remove(xs, c, rest)
-    member(rest, d)
-    value(d, v)
-  end
-]
-
-:list >> :duplicates, [xs, dups] [
-  group_by_value(xs, %{}, groups)
-
-  findall(c, dups) do
-    get(groups, _v, [a, b | rest])
-    member([a, b | rest], c)
-  end
-]
-
-:list >> :group_by_value, [[], groups, groups] [
-
-]
-
-:list >> :group_by_value, [[c | t], acc, groups] [
-  value(c, v)
-  get(acc, v, [], cs)
-  put(acc, v, [c | cs], next)
-  group_by_value(t, next, groups)
-]
+list >> group_by_value
+| [] Groups Groups |.
+| [C . T] Acc Groups |
+value C V,
+get Acc V [] Cs,
+put Acc V [C . Cs] Next,
+group_by_value T Next Groups.

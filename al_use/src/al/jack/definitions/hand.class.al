@@ -1,24 +1,19 @@
-Class {
-  #name : :hand,
-  #superclass : [:object],
-  #metaclass : :class,
-  #ivars : [%{default: [], name: :cards}]
-}
+@hand
+#{super => object, ivars => [#{default => [], name => cards}]}.
 
-:hand >> :determine_hand, [self, hand] [
-  findall(hand, hands) do
-    super(class, :hand)
-    get(self, :cards, cards)
-    new(class, %{cards: cards}, hand)
-  end
+hand >> determine_hand
+| Self Hand |
+findall H Hands {
+  super Class hand,
+  get Self cards Cards,
+  new Class #{cards => Cards} H
+},
+min_by Hands tier Hand.
 
-  min_by(hands, :tier, hand)
-]
+hand >> value
+| _Self _Val |
+fail.
 
-:hand >> :value, [self, val] [
-  fail()
-]
-
-:hand >> :tier, [self, val] [
-  fail()
-]
+hand >> tier
+| _Self _Val |
+fail.

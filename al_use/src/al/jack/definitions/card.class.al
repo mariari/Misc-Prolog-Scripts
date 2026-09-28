@@ -1,14 +1,10 @@
-Class {
-  #name : :card,
-  #superclass : [:value],
-  #metaclass : :class,
-  #ivars : [:value, :suit]
-}
+@card
+#{super => value, ivars => [#{name => value}, #{name => suit}]}.
 
-:card >> :value, [self, value] [
-  get(self, :value, value)
-]
+card >> value
+| Self Value |
+get Self value Value.
 
-:card >> :suit, [self, suit] [
-  get(self, :suit, suit)
-]
+card >> suit
+| Self Suit |
+get Self suit Suit.

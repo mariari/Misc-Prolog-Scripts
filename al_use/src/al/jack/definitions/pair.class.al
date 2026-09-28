@@ -1,27 +1,22 @@
-Class {
-  #name : :pair,
-  #superclass : [:hand],
-  #metaclass : :class,
-  #ivars : [:pair]
-}
+@pair
+#{super => hand, ivars => [#{name => pair}]}.
 
-:pair >> :tier, [self, 9] [
+pair >> tier
+| _Self 9 |.
 
-]
+pair >> init
+| Self Args Self |
+call_next_method Self Args Self,
+get Self cards Cards,
+duplicates Cards DupedCards,
+find_pair Self DupedCards Pair,
+set_slot Self pair Pair.
 
-:pair >> :init, [self, args, self] [
-  call_next_method(self, args, self)
-  get(self, :cards, cards)
-  duplicates(cards, duped_cards)
-  find_pair(self, duped_cards, pair)
-  set_slot(self, :pair, pair)
-]
+pair >> value
+| Self Value |
+get Self pair Card,
+value Card Value.
 
-:pair >> :value, [self, value] [
-  get(self, :pair, card)
-  value(card, value)
-]
-
-:pair >> :find_pair, [_, cards, pair] [
-  max_by(cards, :value, pair)
-]
+pair >> find_pair
+| _Self Cards Pair |
+max_by Cards value Pair.

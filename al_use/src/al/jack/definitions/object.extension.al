@@ -1,7 +1,2 @@
-Extension {
-  #name : :object
-}
-
-:object >> :yourself, [self, self] [
-
-]
+object >> yourself
+| Self Self |.
