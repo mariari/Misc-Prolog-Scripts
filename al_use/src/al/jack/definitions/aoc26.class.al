@@ -18,6 +18,42 @@ take ByCount 3 Top,
 lambda [Acc, [V, _], Res] Mul {= Res (* V Acc)},
 fold_left Top Mul 1 Answer.
 
+aoc26 >> tree_corners
+| _ P1 P2 P3 P4 |
+= X [P1, P2, P3, P4],
+= P1 #{x => X1, y => Y1},
+= P2 #{x => X2, y => Y2},
+= P3 #{x => X3, y => Y3},
+= P4 #{x => X4, y => Y4},
+> C 0,
+= 0 (- X1 X3),
+= 0 (- X2 X4),
+= 0 (- Y1 Y2),
+= 0 (- Y3 Y4),
+= C (- X4 X1),
+= C (- Y4 Y1),
+= C (- X2 X1),
+= C (- Y4 Y2),
+= C (- Y3 Y1).
+
+aoc26 >> day3p1
+| Self Text Length |
+phrase aoc_parser (grid 0 Points) Text,
+findall [P1, P2, P3, P4] Ps {
+  tree_corners Self P1 P2 P3 P4,
+  member Points P1,
+  member Points P2,
+  member Points P3,
+  member Points P4,
+  = P1 #{x => X1, y => Y1},
+  = P4 #{x => X4, y => Y4},
+  label X1,
+  label Y1,
+  label X4,
+  label Y4
+},
+length Ps Length.
+
 aoc26 >> day1_p1
 | _ Text Answer |
 parse aoc_parser (numbers_basic Numbers) Text,
