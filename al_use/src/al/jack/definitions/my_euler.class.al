@@ -77,3 +77,16 @@ findall 1 Hits {
   label_range [P8, P7, P6, P5, P4, P3, P2, P1] 0 Amount
 },
 length Hits Ways.
+
+
+my_euler >> problem44
+
+| _ SmallestDistance |
+dif X Y,
+pentagonal X PX,
+pentagonal Y PY,
+distance PX PY Distance,
+= PXY (+ PX PY),
+pentagonal S PXY,
+pentagonal D Distance,
+label_range [X, Y, S, D] 1 10000.
