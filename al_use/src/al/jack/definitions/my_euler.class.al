@@ -36,3 +36,44 @@ my_euler >> problem15_fast
 | Self (point N N) A |
 = DoubleN (* 2 N),
 choose DoubleN N A.
+
+
+my_euler >> problem31
+
+| _ Amount Ways |
+findall 1 Hits {
+  = A1 (* P1 1),
+  = A2 (* P2 2),
+  = A3 (* P3 5),
+  = A4 (* P4 10),
+  = A5 (* P5 20),
+  = A6 (* P6 50),
+  = A7 (* P7 100),
+  = A8 (* P8 200),
+  sum [A1, A2, A3, A4, A5, A6, A7, A8] Amount,
+  >= P1 0,
+  <= P1 Amount,
+  = Max2 (/ Amount 2),
+  >= P2 0,
+  <= P2 Max2,
+  = Max3 (/ Amount 5),
+  >= P3 0,
+  <= P3 Max3,
+  = Max4 (/ Amount 10),
+  >= P4 0,
+  <= P4 Max4,
+  = Max5 (/ Amount 20),
+  >= P5 0,
+  <= P5 Max5,
+  = Max6 (/ Amount 50),
+  >= P6 0,
+  <= P6 Max6,
+  = Max7 (/ Amount 100),
+  >= P7 0,
+  <= P7 Max7,
+  = Max8 (/ Amount 200),
+  >= P8 0,
+  <= P8 Max8,
+  label_range [P8, P7, P6, P5, P4, P3, P2, P1] 0 Amount
+},
+length Hits Ways.
