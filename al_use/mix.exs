@@ -25,7 +25,7 @@ defmodule AlUse.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:al, git: "https://merge-base.com/aleph/AL.git", branch: "next"},
+      {:al, git: "https://merge-base.com/aleph/AL.git", branch: "Attic/everything"},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:ex_example, "~> 0.1.2"},
       {:gt_bridge, "~> 0.20.2", override: true}
